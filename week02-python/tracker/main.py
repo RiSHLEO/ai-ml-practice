@@ -1,5 +1,9 @@
-from expense_log import ExpenseLog
+from expense_log import ExpenseLog, ExpenseNotFoundError
 from parsing import parse_expense
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent
+DATA_FILE = BASE_DIR / "data" / "expenses.txt"
 
 lines = [
     "Lunch,250,food",
@@ -10,12 +14,22 @@ lines = [
     "Train,150,travel",
 ]
 
-if __name__ == "__main__":
+def main() -> None:
+
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+    DATA_FILE.write_text("\n".join(lines), encoding="utf-8")
+
+    try:
+        file_lines = DATA_FILE.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        print(f"No data file found at {DATA_FILE}")
+        return
+
     log = ExpenseLog()
     added = 0
     failed = 0
 
-    for line in lines:
+    for line in file_lines:
         try:
             expense = parse_expense(line)
         except ValueError as e:
@@ -29,3 +43,14 @@ if __name__ == "__main__":
     print("Total:", log.total())
     print("By category:", log.by_category())
     print("Biggest:", log.biggest())
+    print("\nRemoving 'Bus'...")
+    log.remove("Bus")
+    print("Total after removing Bus:", log.total())
+
+    try:
+        log.remove("Taxi")
+    except ExpenseNotFoundError as e:
+        print("Error:", e)
+
+if __name__ == "__main__":
+    main()

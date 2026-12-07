@@ -1,0 +1,6 @@
+Lunch,250,food
+Bus,50,travel
+Coffee,abc,food
+Refund,-30,other
+Dinner
+Train,150,travel
