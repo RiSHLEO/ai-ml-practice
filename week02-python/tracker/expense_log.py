@@ -1,6 +1,9 @@
 from collections import defaultdict
 from models import Expense
 
+class ExpenseNotFoundError(KeyError):
+    pass
+
 class ExpenseLog:
     def __init__(self) -> None:
         self.expenses: list[Expense] = []
@@ -21,3 +24,11 @@ class ExpenseLog:
         if not self.expenses:
             return None
         return max(self.expenses, key=lambda e: e.amount)
+
+    def remove(self, description: str) -> None:
+        for expense in self.expenses:
+            if expense.description == description:
+                self.expenses.remove(expense)
+                return
+
+        raise ExpenseNotFoundError(f"No expense called {description}")
