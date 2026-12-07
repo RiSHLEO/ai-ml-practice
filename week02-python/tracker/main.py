@@ -1,16 +1,31 @@
-from models import Expense
 from expense_log import ExpenseLog
+from parsing import parse_expense
+
+lines = [
+    "Lunch,250,food",
+    "Bus,50,travel",
+    "Coffee,abc,food",
+    "Refund,-30,other",
+    "Dinner",
+    "Train,150,travel",
+]
 
 if __name__ == "__main__":
     log = ExpenseLog()
-    log.add(Expense("Lunch", 250, "Food"))
-    log.add(Expense("Bus", 50, "travel"))
-    log.add(Expense("Dinner", 200, "food"))
-    log.add(Expense("Train", 150, "Travel"))
-    print(log.total())          # 650
-    print(log.by_category())    # {'food': 450, 'travel': 200}
-    print(log.biggest())        # Expense(description='Lunch', amount=250, ...)
-    try:
-        Expense("Refund", -10)
-    except ValueError as e:
-        print("Error:", e)
+    added = 0
+    failed = 0
+
+    for line in lines:
+        try:
+            expense = parse_expense(line)
+        except ValueError as e:
+            print(f"skipped {line!r}: {e}")
+            failed += 1
+        else:
+            log.add(expense)
+            added += 1
+
+    print(f"Added {added}, failed {failed}")
+    print("Total:", log.total())
+    print("By category:", log.by_category())
+    print("Biggest:", log.biggest())
