@@ -1,6 +1,14 @@
 from expense_log import ExpenseLog, ExpenseNotFoundError
 from parsing import parse_expense
 from pathlib import Path
+import logging
+
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s"
+)
+
+logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).parent
 DATA_FILE = BASE_DIR / "data" / "expenses.txt"
@@ -22,9 +30,10 @@ def main() -> None:
     try:
         file_lines = DATA_FILE.read_text(encoding="utf-8").splitlines()
     except FileNotFoundError:
-        print(f"No data file found at {DATA_FILE}")
+        logger.error("No data file at %s", DATA_FILE)
         return
 
+    logger.info("Loaded %d lines", len(file_lines))
     log = ExpenseLog()
     added = 0
     failed = 0
@@ -33,7 +42,7 @@ def main() -> None:
         try:
             expense = parse_expense(line)
         except ValueError as e:
-            print(f"skipped {line!r}: {e}")
+            logger.warning("Skipped %r: %s", line, e)
             failed += 1
         else:
             log.add(expense)
