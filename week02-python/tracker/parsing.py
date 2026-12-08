@@ -1,4 +1,7 @@
 from models import Expense
+import logging
+
+logger = logging.getLogger(__name__)
 
 def parse_expense(line: str) -> Expense:
     words = line.split(",")
@@ -12,5 +15,7 @@ def parse_expense(line: str) -> Expense:
 
     if not item or not category:
         raise ValueError(f"Missing item or category: {line!r}")
-    
-    return Expense(item, amount, category)
+
+    expense = Expense(item, amount, category)
+    logger.debug("Parsed %r", expense)
+    return expense
