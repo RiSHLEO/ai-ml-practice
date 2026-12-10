@@ -1,0 +1,56 @@
+[
+  {
+    "description": "Lunch",
+    "amount": 250.0,
+    "category": "food",
+    "spent_on": "2026-12-10"
+  },
+  {
+    "description": "Bus",
+    "amount": 50.0,
+    "category": "travel",
+    "spent_on": "2026-12-10"
+  },
+  {
+    "description": "Train",
+    "amount": 150.0,
+    "category": "travel",
+    "spent_on": "2026-12-10"
+  },
+  {
+    "description": "Lunch",
+    "amount": 250.0,
+    "category": "food",
+    "spent_on": "2026-12-10"
+  },
+  {
+    "description": "Bus",
+    "amount": 50.0,
+    "category": "travel",
+    "spent_on": "2026-12-10"
+  },
+  {
+    "description": "Train",
+    "amount": 150.0,
+    "category": "travel",
+    "spent_on": "2026-12-10"
+  },
+  {
+    "description": "Lunch",
+    "amount": 250.0,
+    "category": "food",
+    "spent_on": "2026-12-10"
+  },
+  {
+    "description": "Bus",
+    "amount": 50.0,
+    "category": "travel",
+    "spent_on": "2026-12-10"
+  },
+  {
+    "description": "Train",
+    "amount": 150.0,
+    "category": "travel",
+    "spent_on": "2026-12-10"
+  }
+]
