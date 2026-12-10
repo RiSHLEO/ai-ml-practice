@@ -1,0 +1,20 @@
+[
+  {
+    "company": "Infosys",
+    "role": "AI Engineer",
+    "status": "interview",
+    "applied_on": "2026-12-11"
+  },
+  {
+    "company": "TCS",
+    "role": "ML Engineer",
+    "status": "applied",
+    "applied_on": "2026-12-11"
+  },
+  {
+    "company": "Zoho",
+    "role": "GenAI Developer",
+    "status": "interview",
+    "applied_on": "2026-12-11"
+  }
+]
