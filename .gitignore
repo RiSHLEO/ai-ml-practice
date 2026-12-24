@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+week03-pandas/ai-salaries-eda/data/
+
+week04-ml/data/
