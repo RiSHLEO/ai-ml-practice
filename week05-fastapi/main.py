@@ -34,10 +34,6 @@ class Prediction(BaseModel):
 def health():                        # ...run this function
     return {"status": "ok"}          # the dictionary is sent back as JSON
 
-@app.get("/log-to-price/{log_price}")
-def convert(log_price: float):
-    return {"log_price": log_price, "price": round(np.exp(log_price), 2)}
-
 @app.post("/predict")
 def predict_price(house: House) -> Prediction:
     if house.Neighborhood not in NEIGHBORHOODS:
@@ -46,8 +42,3 @@ def predict_price(house: House) -> Prediction:
     log_price = model.predict(df)[0]             # table -> log price
     price = round(np.exp(log_price), 2)          # log price -> dollars
     return Prediction(price=price)
-
-@app.get("/slow")
-async def slow():
-    await asyncio.sleep(2)          # pretend we're waiting for an LLM
-    return {"status": "done"}
