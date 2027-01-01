@@ -1,0 +1,14 @@
+[
+  {"message": "Rs.320.00 debited via UPI to PARAGON RESTAURANT on 03-Jan-27", "is_expense": true, "amount": 320, "shop": "Paragon Restaurant", "category": "food"},
+  {"message": "INR 649 spent on card XX5678 at NETFLIX on 05-Jan-27", "is_expense": true, "amount": 649, "shop": "Netflix", "category": "subscriptions"},
+  {"message": "Rs 1450 paid to KSEB for electricity bill", "is_expense": true, "amount": 1450, "shop": "KSEB", "category": "bills"},
+  {"message": "Rs 780 debited for UBER trip on 06-Jan-27", "is_expense": true, "amount": 780, "shop": "Uber", "category": "travel"},
+  {"message": "Rs 2199 paid to AMAZON for headphones", "is_expense": true, "amount": 2199, "shop": "Amazon", "category": "shopping"},
+  {"message": "Rs 640 sent to MEERA via UPI for petrol", "is_expense": true, "amount": 640, "shop": null, "category": "travel"},
+  {"message": "You have received Rs 5000 from ANJALI on 07-Jan-27", "is_expense": false},
+  {"message": "Your OTP for the payment of Rs 999 at FLIPKART is 482913", "is_expense": false},
+  {"message": "Refund of Rs 450 from SWIGGY credited to your account", "is_expense": false},
+  {"message": "Your UPI payment of Rs 850 to BIGBASKET failed. No amount was deducted.", "is_expense": false},
+  {"message": "Your credit card bill of Rs 12450 is due on 15-Jan-27. Pay now to avoid charges.", "is_expense": false},
+  {"message": "Your Jio plan of Rs 299 expires tomorrow. Recharge now!", "is_expense": false}
+]
