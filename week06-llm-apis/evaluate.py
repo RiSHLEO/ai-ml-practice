@@ -1,4 +1,5 @@
 import json
+import time       
 from pathlib import Path
 from extract import extract
 
@@ -15,6 +16,8 @@ def same(a, b):
 is_expense_correct = 0
 expenses = 0                                          # how many real expenses there are
 correct = {"amount": 0, "shop": 0, "category": 0}
+
+start = time.perf_counter()   
 
 for label in labelled:
     guess = extract(label["message"])                 # one model call, used for all four fields
@@ -37,6 +40,9 @@ for label in labelled:
             correct[field] += 1
         else:
             print("WRONG", field, "|", label["message"], "| got:", got, "| expected:", label[field])
+
+seconds = time.perf_counter() - start
+print(f"{seconds / len(labelled):.2f} seconds per message")
 
 print(f"is_expense: {is_expense_correct}/{len(labelled)}")
 for field in FIELDS:

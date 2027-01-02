@@ -4,7 +4,14 @@ from pydantic import BaseModel
 from typing import Literal
 
 load_dotenv()
-client = OpenAI()
+LOCAL = False                 # True = Ollama, False = OpenAI
+
+if LOCAL:
+    client = OpenAI(base_url="http://localhost:11434/v1/", api_key="ollama")
+    MODEL = "qwen3.5:9b"
+else:
+    client = OpenAI()
+    MODEL = "gpt-6-luna"
 
 INSTRUCTIONS = """Extract the expense details from the message.
 Only count money that has already been spent. Money received, and money that hasn't been paid yet, are not expenses.
@@ -27,7 +34,7 @@ class Expense(BaseModel):
 
 def extract(message):
     response = client.responses.parse(
-        model="gpt-6-luna",
+        model=MODEL,
         reasoning={"effort": "none"},
         instructions=INSTRUCTIONS,
         input=message,
